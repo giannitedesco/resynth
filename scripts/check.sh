@@ -3,7 +3,7 @@
 # Everything a change must pass: formatting, lints, tests and rustdoc. Also
 # regenerates the stdlib reference in docs/, without staging it.
 
-set -euo pipefail
+set -eu
 
 cd "$(dirname "$0")/.."
 
