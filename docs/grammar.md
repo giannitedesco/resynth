@@ -673,8 +673,8 @@ A typed value passed for a parameter is converted to the parameter's type:
 ### 11.5 Errors when running
 
 A program stops at the first run-time error. Packets already written stay
-written, though the `resynth` command deletes its output file on error unless
-given `--keep`. A run-time error is one of:
+written, and the `resynth` command keeps its output file. A run-time error is
+one of:
 
 - a standard library function failing, such as `io::file` being unable to read
   its file;
@@ -689,8 +689,7 @@ packet is located at the statement.
 > is reported when the buffer is flushed, not when it was emitted, so the error
 > is located at the later statement whose packet triggered the flush. If the
 > final flush at the end of the run fails, the error is an `io error` with no
-> location. Packets emitted before the error may never have reached the file,
-> even with `--keep`.
+> location. Packets emitted before the error may never have reached the file.
 
 ## 12. Diagnostics (informative)
 
