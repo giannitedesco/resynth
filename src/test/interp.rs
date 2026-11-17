@@ -169,7 +169,7 @@ fn run_untyped_int_as_bytes() {
     }
 }
 
-/// An encoder whose parameter is a `u64` keeps the low bits of a value too wide for its field
+/// An encoder keeps the low bits of a value too wide for its parameter's type
 #[test]
 fn run_wide_encoder_arg_truncated() {
     assert_eq!(

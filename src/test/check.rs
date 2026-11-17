@@ -732,7 +732,7 @@ fn check_narrowing_doc_example() {
 
 /// std::be16() takes a u16, it must warn when a const parameter gets truncated
 #[test]
-fn check_wide_encoder_arg_not_truncated() {
+fn check_wide_encoder_arg_truncation_warns() {
     assert_eq!(
         warning_locs("import std;\nlet x = std::be16(70000);"),
         [Loc::new(2, 19)]
