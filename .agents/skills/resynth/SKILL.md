@@ -353,9 +353,9 @@ it is used gives it one.
 > value. Always use `std::u8()`, `std::be16()`, `std::be32()`, `std::le32()`
 > etc. to specify both width and endianness explicitly.
 >
-> Only `std::u8()` warns about a value too wide for its field. `std::be16()`,
-> `std::be32()`, `std::le16()` and `std::le32()` take a `u64` and silently
-> keep its low bits: `std::be16(70000)` writes `11 70`, with no warning.
+> A value too wide for its field keeps its low bits, with a warning:
+> `std::be16(70000)` warns and writes `11 70`. `std::be16()` and `std::le16()`
+> take a `u16`, and `std::be32()` and `std::le32()` take a `u32`.
 
 ### Calling Conventions
 
