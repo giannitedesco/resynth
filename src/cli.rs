@@ -440,7 +440,7 @@ fn resynth() -> Result<(), ()> {
 
     match plan {
         #[cfg(feature = "repl")]
-        Plan::Repl => repl::Repl::new(color != ColorChoice::Never)
+        Plan::Repl => repl::Repl::new(stdout.supports_color())
             .run(&mut stdout)
             .map_err(|err| {
                 error!(stdout, "error");
